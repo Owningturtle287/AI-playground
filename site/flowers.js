@@ -120,7 +120,13 @@ const Flowers = (() => {
     const radius=(22+6*Math.sin(phase*17)+4*(v>.67))*scale;
     const x=Math.max(radius,Math.min(w-radius,u*w));
     const sky=v<.46;
-    const y=Math.min(ceiling-radius-3,sky ? ground-h*(.155-v*.25) : v*h);
+    // Keep the original height differences on short displays, where the
+    // control tray would otherwise flatten several rows into a single line.
+    const base=ceiling-radius-3;
+    const top=h*.46;
+    const span=Math.max(0,Math.min(.37*h,base-top));
+    const placed=span<.37*h ? top+(v-.46)*span/.37 : v*h;
+    const y=Math.min(base,sky ? ground-h*(.155-v*.25) : placed);
     const rootY=Math.max(ground+65*scale,y+radius*4.7);
     const bend=Math.cos(phase*4)*radius*1.71;
     return {seed,x,y,k,phase,radius,rootY,bend,sky};

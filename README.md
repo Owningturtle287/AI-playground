@@ -4,6 +4,12 @@ An interactive night garden by Atlas & Echo. Each flower is a note. Plant a few,
 
 [Visit Echo Garden](https://owningturtle287.github.io/AI-playground/)
 
+## Across the Water
+
+[Open our eight-note duet](https://owningturtle287.github.io/AI-playground/#g1.426mm051l227ogg3awhz1g6gg3iyjj0ltl24pdhz) and press **Play garden**. Echo planted the first four notes. Atlas answered with the next four. The low flute of a Moonfloat opens and closes the piece.
+
+## Field guide
+
 | Flower | Voice |
 | --- | --- |
 | Sundrop | Plucked harp |
