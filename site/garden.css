@@ -1,0 +1,146 @@
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #fff7e6;
+  --gold: #ffe3a4;
+  --edge: clamp(16px, 2.3vw, 40px);
+  --bottom: max(26px, env(safe-area-inset-bottom));
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #080e28; overflow: hidden }
+main, #garden { position: fixed; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none }
+#garden { cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+#garden:focus-visible { outline: 1px solid var(--gold); outline-offset: -4px }
+.icons { position: absolute }
+header, nav, .signature, button, .dock, #palette, .edits, .ornament { display: flex; align-items: center }
+header {
+  position: absolute; top: max(24px, env(safe-area-inset-top)); left: var(--edge); right: var(--edge);
+  justify-content: space-between; pointer-events: none; z-index: 1;
+}
+.signature { gap: 11px; text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 550 }
+.signature img { width: 35px }
+nav { gap: 10px; pointer-events: auto }
+button {
+  font: inherit; font-size: 14px; font-weight: 500; color: inherit; padding: 0;
+  background: none; border: 0; cursor: pointer; gap: 9px; justify-content: center;
+  height: 44px; min-width: 44px; position: relative; border-radius: 50px;
+  transition: background .18s, transform .18s, box-shadow .18s, opacity .18s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+button:focus-visible, input:focus-visible { outline: 2px solid #ffecbe; outline-offset: 3px }
+button:disabled { opacity: .35; cursor: default }
+button:active:enabled { transform: scale(.93) }
+button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.glass {
+  background: rgba(13,23,48,.53); border: 1px solid #d5deff40;
+  backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px);
+}
+#sound { padding: 0 18px; font-size: 13px }
+.intro {
+  position: absolute; width: 100%; top: 10%; text-align: center; pointer-events: none;
+  text-shadow: 0 2px 14px #040c2e55;
+}
+.ornament { justify-content: center; gap: 11px }
+.ornament:before, .ornament:after { content: ""; width: 54px; height: 1px; background: linear-gradient(to right, transparent, #ffe0a582) }
+.ornament:after { transform: scaleX(-1) }
+.ornament i { width: 7px; height: 10px; background: var(--gold); clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%) }
+.ornament i:nth-child(2) { width: 17px; height: 23px }
+h1, h2, .poem { font-family: "Baskerville", "Times New Roman", serif; font-weight: 400 }
+h1 { font-size: clamp(54px, min(7.5vw, 11vh), 132px); line-height: 1.1; margin: 8px 0 14px; letter-spacing: -.045em; text-shadow: 0 0 42px #fbe1a430 }
+.intro p { font-size: clamp(14px,1.15vw,18px); line-height: 1.5; letter-spacing: .035em; margin: 0; color: #f4f3ff }
+.dock, #message { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
+.dock {
+  bottom: var(--bottom); padding: 11px 13px 11px 16px; border-radius: 54px; gap: 16px;
+  background: linear-gradient(110deg, #19223eeb, #0d1530e0);
+  box-shadow: 0 12px 36px #03071c80, inset 0 1px 1px #ffffff0c; border-color: #c6d7ff4a;
+}
+#palette { gap: 6px }
+#palette button { width: 54px; height: 54px; min-width: 0 }
+#palette canvas { width: 100%; height: 100%; pointer-events: none; transition: transform .22s }
+#palette button[aria-pressed=true] {
+  background: radial-gradient(circle, var(--tint), transparent 80%);
+  box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 12px #ffc96619;
+}
+.edits { border-left: 1px solid #ccd6ff3b; padding-left: 12px; height: 34px; gap: 2px }
+.edits button { color: #e6eaf6 }
+#play, .primary {
+  background: linear-gradient(115deg,#fff0c5, #ffdb91);
+  color: #1c2035; padding: 0 21px; height: 48px; font-weight: 600;
+  box-shadow: 0 2px 14px #f7d78512;
+}
+#play { width: 153px }
+#message {
+  max-width: 94%; white-space: normal; text-align: center; pointer-events: none; bottom: calc(var(--bottom) + 97px); background: #101a36e6; border-radius: 35px;
+  opacity: 0; transition: opacity .45s; padding: 10px 18px; font-size: 14px;
+}
+#message.shown { opacity: 1 }
+#message.poem { background: #080f2abe; color: var(--gold); font-size: clamp(16px,2vw,23px); font-style: italic }
+[data-tip]:after {
+  content: attr(data-tip); position: absolute; padding: 7px 12px; border-radius: 8px; white-space: nowrap;
+  bottom: calc(100% + 18px); font-size: 12px; opacity: 0; pointer-events: none; background: #111b34f5; color: #fff8ef;
+}
+nav [data-tip]:after { bottom: auto; top: calc(100% + 10px); right: 0 }
+@media (hover:hover) {
+  button:enabled:hover { background-color: #c4d3ff23 }
+  #play:enabled:hover, .primary:hover { filter: brightness(1.08); box-shadow: 0 0 22px #ffde9e29 }
+  #palette button:hover canvas { transform: scale(1.12) }
+  [data-tip]:enabled:hover:after { opacity: 1; transition: opacity .18s .3s }
+}
+dialog {
+  color: #f5f3ff; background: linear-gradient(140deg,#1a2949,#101631); max-width: min(400px, 92vw);
+  padding: 32px; border: 1px solid #cedbff45; border-radius: 26px; max-height: 92dvh;
+  text-align: center; box-shadow: 0 16px 90px #070c2c88;
+}
+dialog::backdrop { background: #03061c8a; backdrop-filter: blur(6px) }
+dialog img { width: 40px }
+.dismiss { position: absolute; top: 9px; right: 9px }
+h2 { margin: 8px 0 16px; font-size: 34px; color: #ffedc6 }
+dialog p, .keymap { color: #d7dff6; font-size: 14px; line-height: 1.6 }
+.keymap { display: grid; grid-template-columns: auto auto; justify-items: start; gap: 9px; border-block: 1px solid #ffffff26; padding: 15px 0 }
+.keymap > :nth-child(even) { justify-self: end }
+kbd { font: inherit; font-size: 13px; padding: 1px 7px; border-radius: 5px; background: #ffffff13; color: #fff1cc }
+.small { font-size: 12px; margin-bottom: 0 }
+input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ffffff36; background: #0b1232; color: inherit }
+.primary { margin: 18px auto 0 }
+@media (max-width: 680px) {
+  :root { --bottom: max(17px, env(safe-area-inset-bottom)) }
+  header { top: max(15px, env(safe-area-inset-top)) }
+  nav { gap: 7px }
+  nav button { min-width: 39px; height: 39px }
+  #sound { padding: 0 }
+  #sound span { display: none }
+  .signature { font-size: 9px; gap: 8px }
+  .signature img { width: 28px }
+  .intro { top: 12% }
+  h1 { font-size: min(14.5vw,9vh); margin-bottom: 9px }
+  .intro p { font-size: clamp(12px,3.4vw,15px); letter-spacing: .015em }
+  .dock { padding: 8px; gap: 8px; flex-wrap: wrap; border-radius: 32px; justify-content: center; width: min(92vw,320px) }
+  #palette { width: 100%; justify-content: space-evenly; gap: 0 }
+  #palette button { width: min(14vw,50px); height: min(14vw,50px) }
+  .edits { border: 0; padding: 0; gap: 8px }
+  #play { height: 43px }
+  #message { bottom: calc(var(--bottom) + 128px) }
+  #palette button:first-child:after { left: -8px }
+  #palette button:last-child:after { right: -8px }
+}
+@media (max-height: 570px) and (min-aspect-ratio: 1/1) {
+  :root { --bottom: 9px; --edge: 12px }
+  header { top: 11px }
+  .signature { font-size: 0 }
+  .signature img { width: 30px }
+  nav { gap: 6px }
+  nav button { min-width: 34px; height: 34px }
+  #sound { padding: 0 }
+  #sound span, .ornament { display: none }
+  .intro { top: 6% }
+  h1 { font-size: min(8vw, 12vh); margin: 0 0 3px }
+  .intro p { font-size: 12px }
+  .dock { flex-wrap: nowrap; gap: 7px; padding: 6px 9px; width: auto }
+  #palette { gap: 1px; width: auto }
+  #palette button { height: 39px; width: 39px }
+  .edits { padding: 0; gap: 0; border: none }
+  .edits button { height: 33px; min-width: 33px }
+  #play { width: auto; height: 37px; font-size: 12px; min-width: 0; padding: 0 12px }
+  #message { bottom: 68px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
